@@ -1,20 +1,47 @@
 // @ts-check
 
-// TODO : importer calculateOutput depuis ../catalyseur/catalyseur.js
+import { calculateOutput } from "../catalyseur/catalyseur.js";
 
 /**
  * Crée un réservoir vide.
+ * @param {*} name
+ * @param {*} capacity
+ * @returns
  */
+
 export function createReservoir(name, capacity) {
-  // TODO
+  return {
+    name: name,
+    capacity: capacity,
+    level: 0,
+    history: [],
+  };
 }
 
 /**
  * Remplit un réservoir sans dépasser sa capacité.
  * Le réservoir reçu est modifié.
  */
+/**
+ *
+ * @param {*} reservoir
+ * @param {*} amount
+ * @returns
+ */
 export function fillReservoir(reservoir, amount) {
-  // TODO
+  let added = 0;
+  if (amount <= 0) {
+    throw new Error("Quantité invalide");
+  }
+  if (reservoir.level + amount <= reservoir.capacity) {
+    reservoir.level += amount;
+    added = amount;
+  } else {
+    added = reservoir.capacity - reservoir.level;
+    reservoir.level = reservoir.capacity;
+  }
+  reservoir.history.push(added);
+  return added;
 }
 
 /**
