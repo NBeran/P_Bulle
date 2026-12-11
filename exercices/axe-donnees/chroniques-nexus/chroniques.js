@@ -8,21 +8,23 @@ export class Discovery {
    * Crée une nouvelle découverte.
    */
   constructor(name, date, importance) {
-    // TODO
+    this.name = name;
+    this.date = date;
+    this.importance = importance;
   }
 
   /**
    * Indique si la découverte est importante.
    */
   isImportant() {
-    // TODO
+    return this.importance >= 4;
   }
 
   /**
    * Retourne l'année de la découverte.
    */
   year() {
-    // TODO
+    return this.date.getFullYear();
   }
 }
 
@@ -30,19 +32,20 @@ export class Discovery {
  * Calcule le nombre de jours entre deux dates.
  */
 export function daysBetween(date1, date2) {
-  // TODO
+  return date2.getDate() - date1.getDate();
 }
 
 /**
+ *
  * Recherche une découverte par son nom.
  */
 export function findDiscovery(discoveries, name) {
-  // TODO
+  return discoveries.find((value) => value.name == name);
 }
 
 /**
  * Construit un résumé d'une découverte.
  */
 export function discoverySummary(discovery) {
-  // TODO
+  return `${discovery.name} - ${discovery.year()}`;
 }
