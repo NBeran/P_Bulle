@@ -62,6 +62,11 @@ export function normalizeArtifactName(name) {
 /**
  * Indique si un code commence par le préfixe des Archives.
  */
+/**
+ *
+ * @param {*} code
+ * @returns
+ */
 export function isArchiveCode(code) {
   return code.startsWith("ARC-");
 }
