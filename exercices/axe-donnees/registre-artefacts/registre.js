@@ -51,31 +51,59 @@ export function buildRegistry(text) {
 export function strongestArtifacts(registry, minPower = 0) {
   let result = [];
   for (let i = 0; i < registry.length; i++) {
-    if (registry[i] >= minPower) {
+    if (registry[i].power >= minPower) {
       result.push(registry[i]);
     }
   }
+  result = result.sort((a, b) => {
+    if (a.name < b.name) {
+      return -1;
+    } else if (a.name > b.name) {
+      return 1;
+    } else {
+      return 0;
+    }
+  });
+  return result.sort((a, b) => b.power - a.power);
 }
 
 /**
  * Construit les libellés de tous les artefacts.
  */
 export function registryLabels(registry) {
-  // TODO
+  for (let i = 0; i < registry.length; i++) {
+    registry[i] = artifactLabel(registry[i]);
+  }
+  return registry.map((a) => a);
 }
 
 /**
  * Calcule la puissance totale du registre.
  */
 export function totalPower(registry) {
-  // TODO
+  let power = [0];
+  for (let i = 0; i < registry.length; i++) {
+    power.push(registry[i].power);
+  }
+  return power.reduce((a, b) => a + b);
 }
 
 /**
  * Regroupe les noms des artefacts par niveau de puissance.
  */
 export function groupByPowerLevel(registry) {
-  // TODO
+  let result = {
+    faible: [],
+    moyen: [],
+    fort: [],
+  };
+  for (let i = 0; i < registry.length; i++) {
+    if (registry[i].power < 50) {
+      result.faible.push(registry[i].nom);
+    }
+  }
+
+  return result;
 }
 
 /**
